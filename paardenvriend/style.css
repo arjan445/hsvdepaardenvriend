@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.3.1
+Version:      2.4.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -163,6 +163,23 @@ a.pv-sponsor:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translat
 	.pv-tijdlijn-badge::before { content: ""; position: absolute; left: -27px; top: 13px; width: 15px; height: 15px; border-radius: 50%; background: var(--pv-green); box-shadow: 0 0 0 4px #fff; }
 	.pv-tijdlijn-badge span { width: auto; height: 32px; padding: 0 14px; font-size: 16px; box-shadow: none; }
 }
+
+/* Documenten */
+.pv-docs { margin-top: 24px; max-width: 820px; }
+.pv-docs-group + .pv-docs-group { margin-top: 32px; }
+.pv-docs-head { font-size: 22px; margin: 0 0 12px; }
+.pv-docs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.pv-doc { display: flex; align-items: center; gap: 16px; padding: 14px 18px; background: #fff; border: 1px solid var(--pv-border); border-radius: 6px; color: var(--pv-text); text-decoration: none !important; transition: box-shadow .15s, border-color .15s; }
+.pv-doc:hover { border-color: var(--pv-sage); box-shadow: 0 6px 20px rgba(0,0,0,.07); }
+.pv-doc-icon { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 54px; border-radius: 4px 12px 4px 4px; background: #c0392b; color: #fff; font-family: var(--pv-sans); font-weight: 700; font-size: 12px; letter-spacing: .05em; }
+.pv-doc-icon.is-word { background: #2b579a; }
+.pv-doc-icon.is-excel { background: #217346; }
+.pv-doc-body { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.pv-doc-title { font-size: 18px; font-weight: 700; color: var(--pv-green-dark); }
+.pv-doc-desc { font-size: 15px; color: #555; }
+.pv-doc-meta { font-family: var(--pv-sans); font-size: 13px; color: var(--pv-muted); margin-top: 2px; }
+.pv-doc-go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--pv-soft); color: var(--pv-green); font-weight: 700; }
+.pv-doc:hover .pv-doc-go { background: var(--pv-green); color: #fff; }
 
 /* Footer */
 .pv-footer { background: var(--pv-footer); color: #eef0e8; padding: 44px 0 24px; font-size: 15px; line-height: 1.7; }

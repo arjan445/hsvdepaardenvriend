@@ -29,6 +29,14 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - Mijlpalen in hetzelfde jaar komen samen te staan; "Volgorde" bepaalt de volgorde binnen een jaar.
 - Shortcode: `[tijdlijn]` (nieuwste bovenaan), `[tijdlijn volgorde="oud"]`, `[tijdlijn aantal="5"]`.
 
+## Documenten (lesindeling, reglementen)
+
+- Berichttype **Documenten** met groepen (standaard Lessen, Reglementen, Nieuwe leden; volgorde per groep instelbaar).
+- Per document één bestand (PDF, Word of Excel). Nieuwe versie = "Nieuwe versie kiezen" en opslaan; de vorige versie wordt standaard verwijderd.
+- Vaste link `/documenten/<naam>/` stuurt altijd door naar de nieuwste versie (geen cache, noindex, niet in sitemaps).
+- Word/Excel mag, maar de beheerder krijgt een tip om in Word "Opslaan als PDF" te gebruiken.
+- Shortcode: `[documenten]` (alles, per groep) of `[documenten groep="reglementen"]`.
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.
