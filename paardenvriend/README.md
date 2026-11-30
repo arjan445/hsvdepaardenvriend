@@ -23,6 +23,12 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - De pagina **Sponsoren** toont iedereen, per categorie.
 - Shortcode: `[sponsoren]` (alles), `[sponsoren categorie="hoofdsponsor,stersponsor"]`, `[sponsoren aantal="6"]` (willekeurige, gewogen selectie).
 
+## Tijdlijn (geschiedenis)
+
+- Berichttype **Tijdlijn**: elke mijlpaal heeft een jaartal (zijbalk), titel, tekst en optioneel een foto.
+- Mijlpalen in hetzelfde jaar komen samen te staan; "Volgorde" bepaalt de volgorde binnen een jaar.
+- Shortcode: `[tijdlijn]` (nieuwste bovenaan), `[tijdlijn volgorde="oud"]`, `[tijdlijn aantal="5"]`.
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.

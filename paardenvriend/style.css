@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.2.0
+Version:      2.3.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -142,6 +142,27 @@ a.pv-sponsor:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translat
 .pv-404-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 24px; }
 .pv-contact { list-style: none; padding: 0; }
 .pv-contact li { margin-bottom: 6px; }
+
+/* Tijdlijn: jaartal links, verticale lijn met bolletjes, mijlpalen rechts */
+.pv-tijdlijn { list-style: none; margin: 32px 0 0; padding: 0; position: relative; }
+.pv-tijdlijn::before { content: ""; position: absolute; left: 47px; top: 8px; bottom: 8px; width: 3px; background: var(--pv-sage); border-radius: 2px; }
+.pv-tijdlijn-jaar { position: relative; display: grid; grid-template-columns: 96px 1fr; gap: 0 24px; padding-bottom: 28px; }
+.pv-tijdlijn-badge { position: relative; z-index: 1; }
+.pv-tijdlijn-badge span { display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 40px; border-radius: 20px; background: var(--pv-green); color: #fff; font-family: var(--pv-sans); font-weight: 700; font-size: 18px; letter-spacing: .03em; box-shadow: 0 0 0 5px #fff; }
+.pv-tijdlijn-items { display: flex; flex-direction: column; gap: 14px; padding-top: 2px; }
+.pv-tijdlijn-item { position: relative; background: #fff; border: 1px solid var(--pv-border); border-left: 4px solid var(--pv-lime); border-radius: 6px; padding: 16px 20px; }
+.pv-tijdlijn-item h3 { font-size: 20px; margin: 0 0 6px; color: var(--pv-green-dark); }
+.pv-tijdlijn-tekst { font-size: 16px; line-height: 1.65; color: #444; }
+.pv-tijdlijn-tekst > :last-child { margin-bottom: 0; }
+.pv-tijdlijn-foto img { display: block; width: 100%; height: auto; max-height: 360px; object-fit: cover; border-radius: 4px; margin-bottom: 12px; }
+.pv-tijdlijn-edit { position: absolute; top: 8px; right: 12px; font-family: var(--pv-sans); font-size: 12px; }
+@media (max-width: 575.98px) {
+	.pv-tijdlijn::before { left: 9px; }
+	.pv-tijdlijn-jaar { grid-template-columns: 1fr; padding-left: 30px; padding-bottom: 22px; }
+	.pv-tijdlijn-badge { margin: 0 0 10px; }
+	.pv-tijdlijn-badge::before { content: ""; position: absolute; left: -27px; top: 13px; width: 15px; height: 15px; border-radius: 50%; background: var(--pv-green); box-shadow: 0 0 0 4px #fff; }
+	.pv-tijdlijn-badge span { width: auto; height: 32px; padding: 0 14px; font-size: 16px; box-shadow: none; }
+}
 
 /* Footer */
 .pv-footer { background: var(--pv-footer); color: #eef0e8; padding: 44px 0 24px; font-size: 15px; line-height: 1.7; }

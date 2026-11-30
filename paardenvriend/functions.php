@@ -14,6 +14,7 @@ define( 'PV_VERSION', '2.2.0' );
 define( 'PV_URI', get_template_directory_uri() );
 
 require_once get_template_directory() . '/inc/sponsoren.php';
+require_once get_template_directory() . '/inc/tijdlijn.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/nav-walker.php';
 
