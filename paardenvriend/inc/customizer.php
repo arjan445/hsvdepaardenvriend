@@ -174,7 +174,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 	$wp_customize->add_setting( 'pv_signup', array( 'default' => pv_default_signup_html(), 'sanitize_callback' => 'wp_kses_post' ) );
 	$wp_customize->add_control( new PV_Editor_Control( $wp_customize, 'pv_signup', array(
 		'label'       => 'Blok "Inschrijven"',
-		'description' => 'Leeg = blok en knop "Hoe schrijf ik in?" verborgen.',
+		'description' => 'Leeg = blok verborgen.',
 		'section'     => 'pv_home',
 	) ) );
 	$wp_customize->add_setting( 'pv_sponsor_count', array( 'default' => 6, 'sanitize_callback' => 'absint' ) );

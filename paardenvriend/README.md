@@ -51,7 +51,7 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 ## Homepage
 
 - Customizer → Homepage: **Kopfoto 1 t/m 5**. Met meer dan één foto wordt de kop een slider (wisselt elke 6 s, puntjes, swipen op mobiel, pauze bij hover).
-- **Blok "Inschrijven"** met een echte editor (vet, lijst, links). Leeg = blok en knop "Hoe schrijf ik in?" verborgen.
+- **Blok "Inschrijven"** met een echte editor (vet, lijst, links). Leeg = blok verborgen.
 - De seizoenskalender-optie is vervallen.
 
 ## Menu en footer

@@ -42,9 +42,6 @@ $events  = pv_has_plugin() ? hsv_get_wedstrijden( array( 'limit' => 4, 'only_wed
 				<?php if ( pv_has_plugin() ) : ?>
 					<a class="pv-btn is-lime" href="<?php echo esc_url( get_post_type_archive_link( 'hsv_wedstrijd' ) ); ?>">Bekijk de agenda</a>
 				<?php endif; ?>
-				<?php if ( $signup ) : ?>
-					<a class="pv-btn is-outline-light" href="#inschrijven">Hoe schrijf ik in?</a>
-				<?php endif; ?>
 			</div>
 		</div>
 	</div>
