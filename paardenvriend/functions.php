@@ -46,8 +46,11 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	/* Bootstrap: lokaal en ingekort tot de klassen die thema en plugin gebruiken (zie assets/vendor/bootstrap/purge.mjs). */
-	wp_enqueue_style( 'bootstrap', PV_URI . '/assets/vendor/bootstrap/bootstrap.min.css', array(), '5.3.3-pv' );
+	/* Bootstrap: ingekort tot de klassen die thema en plugin gebruiken (zie assets/vendor/bootstrap/purge.mjs)
+	   en zo klein (±9 kB) dat het inline in de head staat: één blokkerende aanvraag minder. */
+	wp_register_style( 'bootstrap', false, array(), '5.3.3-pv' );
+	wp_enqueue_style( 'bootstrap' );
+	wp_add_inline_style( 'bootstrap', (string) file_get_contents( get_template_directory() . '/assets/vendor/bootstrap/bootstrap.min.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	/* Font Awesome Free (solid + brands) in één bestand, lokaal; wordt niet-blokkerend geladen (zie style_loader_tag). */
 	wp_enqueue_style( 'font-awesome', PV_URI . '/assets/vendor/fontawesome/css/fa.min.css', array(), '7.3.1' );
 	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap' ), PV_VERSION );
@@ -107,13 +110,6 @@ add_filter( 'image_editor_output_format', function ( $formats ) {
 	return $formats;
 } );
 
-/* Meta-omschrijving van de homepage als Rank Math er geen heeft: de omschrijving van de site. */
-add_filter( 'rank_math/frontend/description', function ( $desc ) {
-	if ( '' === trim( (string) $desc ) && is_front_page() ) {
-		$desc = trim( get_bloginfo( 'description' ) . '. ' . (string) get_theme_mod( 'pv_hero_text', '' ), ' .' );
-	}
-	return $desc;
-} );
 
 /* ------------------------------------------------------------------
  * Koppeling met de plugin HSV Wedstrijden

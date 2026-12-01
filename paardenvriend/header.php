@@ -38,7 +38,7 @@
 			if ( $logo_id ) {
 				echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'pv-logo', 'alt' => get_bloginfo( 'name' ) ) );
 			} else {
-				printf( '<img class="pv-logo" src="%s" alt="%s" width="330" height="180">', esc_url( PV_URI . '/assets/img/logo-hsv.jpg' ), esc_attr( get_bloginfo( 'name' ) ) );
+				printf( '<img class="pv-logo" src="%s" alt="%s" width="360" height="198">', esc_url( PV_URI . '/assets/img/logo-hsv.webp' ), esc_attr( get_bloginfo( 'name' ) ) );
 			}
 			?>
 		</a>

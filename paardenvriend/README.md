@@ -62,10 +62,10 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 
 ## Snelheid
 
-- Bootstrap lokaal en ingekort tot de gebruikte klassen (`assets/vendor/bootstrap`). Nieuwe Bootstrap-klassen in templates? Draai `purge.mjs` opnieuw.
+- Bootstrap ingekort tot de gebruikte klassen (`assets/vendor/bootstrap`) en inline in de head. Nieuwe Bootstrap-klassen in templates? Draai `purge.mjs` opnieuw.
 - Font Awesome in één bestand, niet-blokkerend geladen; lettertypes inline in de head en vooraf geladen; eerste kopfoto met voorrang (preload).
 - Contact Form 7 laadt alleen op pagina's met een formulier; alleen CSS van gebruikte blokken.
-- Nieuwe uploads krijgen WebP-verkleiningen. Meta-omschrijving homepage valt terug op de site-omschrijving als Rank Math leeg is.
+- Nieuwe uploads krijgen WebP-verkleiningen.
 - Server (Plesk, nginx): gzip, browsercache van 1 jaar voor statische bestanden, beveiligingsheaders, xmlrpc/readme/wp-config/dotfiles geblokkeerd.
 
 ## Iconen
