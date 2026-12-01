@@ -44,6 +44,10 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - Volle-breedte blokken (`alignfull`) werken in de inhoud; de groep met klasse `pv-contactbalk` wordt de groene contactbalk.
 - KNHS-logo in de footer op elke pagina (meegeleverd); vervangen, link aanpassen of uitzetten via Customizer → Footer.
 
+## Contactformulier (Contact Form 7)
+
+- Stijl voor CF7-formulieren zit in het thema. Velden in een `<div class="pv-cf-grid">` komen naast elkaar (op mobiel onder elkaar).
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.
