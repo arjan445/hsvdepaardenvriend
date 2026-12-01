@@ -27,11 +27,11 @@ $c = pv_contact();
 			<div class="pv-footer-col pv-footer-logos">
 				<a class="pv-footer-home" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?> – home">
 					<?php
-					$logo_id = get_theme_mod( 'custom_logo' );
-					if ( $logo_id ) {
-						echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'pv-footer-clublogo', 'alt' => get_bloginfo( 'name' ), 'loading' => 'lazy' ) );
+					$pv_flogo = absint( get_theme_mod( 'pv_footer_clublogo' ) );
+					if ( $pv_flogo ) {
+						echo wp_get_attachment_image( $pv_flogo, 'medium', false, array( 'class' => 'pv-footer-clublogo', 'alt' => get_bloginfo( 'name' ), 'loading' => 'lazy' ) );
 					} else {
-						printf( '<img class="pv-footer-clublogo" src="%s" alt="%s" width="330" height="180" loading="lazy">', esc_url( PV_URI . '/assets/img/logo-hsv.jpg' ), esc_attr( get_bloginfo( 'name' ) ) );
+						printf( '<img class="pv-footer-clublogo" src="%s" alt="%s" width="497" height="274" loading="lazy">', esc_url( PV_URI . '/assets/img/logo-hsv-wit.png' ), esc_attr( get_bloginfo( 'name' ) ) );
 					}
 					?>
 				</a>

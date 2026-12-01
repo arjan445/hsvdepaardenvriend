@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.8.0
+Version:      2.8.1
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -317,7 +317,7 @@ body { overflow-x: clip; }
 .pv-footer-grid { display: grid; grid-template-columns: 1.1fr 1fr 1.2fr; gap: 40px 56px; }
 .pv-footer-title { font-family: var(--pv-sans); font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #fff; margin: 6px 0 18px; padding-bottom: 10px; border-bottom: 2px solid var(--pv-lime); display: inline-block; }
 .pv-footer-home { display: inline-block; line-height: 0; }
-.pv-footer-clublogo { display: block; height: 92px; width: auto; filter: invert(1) grayscale(1) contrast(1.2); mix-blend-mode: screen; }
+.pv-footer-clublogo { display: block; height: 84px; width: auto; }
 .pv-footer-tagline { margin: 14px 0 0; color: #d3d9c9; max-width: 300px; }
 .pv-footer-logo { display: inline-block; padding: 6px; background: #fff; border-radius: 8px; line-height: 0; transition: transform .15s; }
 .pv-footer-logo:hover { transform: translateY(-2px); }

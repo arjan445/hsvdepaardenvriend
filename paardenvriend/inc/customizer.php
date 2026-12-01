@@ -121,9 +121,16 @@ add_action( 'customize_register', function ( $wp_customize ) {
 
 	/* Footer: logo van de bond */
 	$wp_customize->add_section( 'pv_footer', array( 'title' => 'Footer', 'priority' => 35 ) );
+	$wp_customize->add_setting( 'pv_footer_clublogo', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'pv_footer_clublogo', array(
+		'label'       => 'Clublogo in de footer (wit, transparante achtergrond)',
+		'description' => 'Leeg = het meegeleverde witte logo.',
+		'section'     => 'pv_footer',
+		'mime_type'   => 'image',
+	) ) );
 	$wp_customize->add_setting( 'pv_footer_logo', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'pv_footer_logo', array(
-		'label'       => 'Logo in de footer',
+		'label'       => 'Bondslogo in de footer',
 		'description' => 'Leeg = het meegeleverde KNHS-logo.',
 		'section'     => 'pv_footer',
 		'mime_type'   => 'image',
