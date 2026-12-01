@@ -46,27 +46,74 @@ add_action( 'after_setup_theme', function () {
 } );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'pv-fonts', PV_URI . '/assets/fonts.css', array(), PV_VERSION );
-	wp_enqueue_style( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', array(), '5.3.3' );
-	/* Font Awesome Free (solid + brands), lokaal meegeleverd: geen externe CDN. */
-	$fa = PV_URI . '/assets/vendor/fontawesome/css/';
-	wp_enqueue_style( 'font-awesome', $fa . 'fontawesome.min.css', array(), '7.3.1' );
-	wp_enqueue_style( 'font-awesome-solid', $fa . 'solid.min.css', array( 'font-awesome' ), '7.3.1' );
-	wp_enqueue_style( 'font-awesome-brands', $fa . 'brands.min.css', array( 'font-awesome' ), '7.3.1' );
-	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap', 'pv-fonts', 'font-awesome-solid' ), PV_VERSION );
-	wp_enqueue_script( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', array(), '5.3.3', array( 'strategy' => 'defer', 'in_footer' => true ) );
+	/* Bootstrap: lokaal en ingekort tot de klassen die thema en plugin gebruiken (zie assets/vendor/bootstrap/purge.mjs). */
+	wp_enqueue_style( 'bootstrap', PV_URI . '/assets/vendor/bootstrap/bootstrap.min.css', array(), '5.3.3-pv' );
+	/* Font Awesome Free (solid + brands) in één bestand, lokaal; wordt niet-blokkerend geladen (zie style_loader_tag). */
+	wp_enqueue_style( 'font-awesome', PV_URI . '/assets/vendor/fontawesome/css/fa.min.css', array(), '7.3.1' );
+	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap' ), PV_VERSION );
 	wp_enqueue_script( 'pv-nav', PV_URI . '/assets/nav.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	if ( is_front_page() && count( pv_hero_images() ) > 1 ) {
 		wp_enqueue_script( 'pv-hero', PV_URI . '/assets/hero.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	}
-} );
 
-/* Lettertypes vooraf laden (staan lokaal: geen Google Fonts, dus AVG-vriendelijk). */
+	/* Contact Form 7 alleen laden op pagina's met een formulier. */
+	if ( function_exists( 'wpcf7_enqueue_scripts' ) ) {
+		$post = get_post();
+		if ( is_singular() && $post && has_shortcode( $post->post_content, 'contact-form-7' ) ) {
+			wpcf7_enqueue_styles();
+			wpcf7_enqueue_scripts();
+		}
+	}
+} );
+/* Alleen de CSS van blokken die op de pagina staan (in plaats van de hele blokbibliotheek). */
+add_filter( 'should_load_separate_core_block_assets', '__return_true' );
+add_filter( 'wpcf7_load_css', '__return_false' );
+add_filter( 'wpcf7_load_js', '__return_false' );
+
+/* Iconen blokkeren de weergave niet: Font Awesome laadt na de eerste opbouw. */
+add_filter( 'style_loader_tag', function ( $tag, $handle ) {
+	if ( 'font-awesome' === $handle && ! is_admin() ) {
+		$tag = str_replace( "media='all'", "media='print' onload=\"this.media='all'\"", $tag ) . '<noscript>' . $tag . '</noscript>';
+	}
+	return $tag;
+}, 10, 2 );
+
+/* Lettertypes: @font-face direct in de head (geen extra blokkerend CSS-bestand) en de belangrijkste vooraf laden. */
 add_action( 'wp_head', function () {
-	foreach ( array( 'lora-latin-700-normal', 'pt-sans-latin-400-normal' ) as $f ) {
+	foreach ( array( 'lora-latin-700-normal', 'pt-sans-latin-400-normal', 'pt-sans-latin-700-normal' ) as $f ) {
 		printf( '<link rel="preload" href="%s/assets/fonts/%s.woff2" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( PV_URI ), esc_attr( $f ) );
 	}
+	$css = (string) file_get_contents( get_template_directory() . '/assets/fonts.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	$css = str_replace( "url('fonts/", "url('" . PV_URI . '/assets/fonts/', $css );
+	echo '<style id="pv-fonts">' . preg_replace( '#/\*.*?\*/#s', '', $css ) . "</style>\n"; // phpcs:ignore WordPress.Security.EscapeOutput
+	/* LCP: eerste kopfoto op de homepage met voorrang laden. */
+	if ( is_front_page() ) {
+		$ids = pv_hero_images();
+		if ( $ids ) {
+			$src = wp_get_attachment_image_src( $ids[0], 'full' );
+			printf(
+				'<link rel="preload" as="image" href="%s" imagesrcset="%s" imagesizes="100vw" fetchpriority="high">' . "\n",
+				esc_url( $src[0] ),
+				esc_attr( (string) wp_get_attachment_image_srcset( $ids[0], 'full' ) )
+			);
+		}
+	}
 }, 1 );
+
+/* Nieuwe uploads: verkleinde versies als WebP (kleiner dan JPG/PNG). */
+add_filter( 'image_editor_output_format', function ( $formats ) {
+	$formats['image/jpeg'] = 'image/webp';
+	$formats['image/png']  = 'image/webp';
+	return $formats;
+} );
+
+/* Meta-omschrijving van de homepage als Rank Math er geen heeft: de omschrijving van de site. */
+add_filter( 'rank_math/frontend/description', function ( $desc ) {
+	if ( '' === trim( (string) $desc ) && is_front_page() ) {
+		$desc = trim( get_bloginfo( 'description' ) . '. ' . (string) get_theme_mod( 'pv_hero_text', '' ), ' .' );
+	}
+	return $desc;
+} );
 
 /* ------------------------------------------------------------------
  * Koppeling met de plugin HSV Wedstrijden

@@ -31,7 +31,7 @@ $c = pv_contact();
 					if ( $pv_flogo ) {
 						echo wp_get_attachment_image( $pv_flogo, 'medium', false, array( 'class' => 'pv-footer-clublogo', 'alt' => get_bloginfo( 'name' ), 'loading' => 'lazy' ) );
 					} else {
-						printf( '<img class="pv-footer-clublogo" src="%s" alt="%s" width="497" height="274" loading="lazy">', esc_url( PV_URI . '/assets/img/logo-hsv-wit.png' ), esc_attr( get_bloginfo( 'name' ) ) );
+						printf( '<img class="pv-footer-clublogo" src="%s" alt="%s" width="497" height="274" loading="lazy" decoding="async">', esc_url( PV_URI . '/assets/img/logo-hsv-wit.webp' ), esc_attr( get_bloginfo( 'name' ) ) );
 					}
 					?>
 				</a>

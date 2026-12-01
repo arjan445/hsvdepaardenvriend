@@ -60,6 +60,14 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - Een menu-item met de CSS-klasse `pv-cta` (Weergave → Menu's → Schermopties → CSS-klassen) wordt een groene knop.
 - Footer in drie kolommen: logo (+ bondslogo), contactgegevens, snelle links (Footermenu, anders het hoofdmenu). Onderaan: "Development by Bongersonline.nl".
 
+## Snelheid
+
+- Bootstrap lokaal en ingekort tot de gebruikte klassen (`assets/vendor/bootstrap`). Nieuwe Bootstrap-klassen in templates? Draai `purge.mjs` opnieuw.
+- Font Awesome in één bestand, niet-blokkerend geladen; lettertypes inline in de head en vooraf geladen; eerste kopfoto met voorrang (preload).
+- Contact Form 7 laadt alleen op pagina's met een formulier; alleen CSS van gebruikte blokken.
+- Nieuwe uploads krijgen WebP-verkleiningen. Meta-omschrijving homepage valt terug op de site-omschrijving als Rank Math leeg is.
+- Server (Plesk, nginx): gzip, browsercache van 1 jaar voor statische bestanden, beveiligingsheaders, xmlrpc/readme/wp-config/dotfiles geblokkeerd.
+
 ## Iconen
 
 - Font Awesome Free 7 (solid + brands) staat lokaal in `assets/vendor/fontawesome` (geen CDN). Gebruik: `<i class="fa-solid fa-download"></i>`. De plugin HSV Wedstrijden gebruikt dezelfde iconen.

@@ -25,9 +25,9 @@ $events  = pv_has_plugin() ? hsv_get_wedstrijden( array( 'limit' => 4, 'only_wed
 		?>
 	<?php endforeach; ?>
 	<?php if ( count( $heroes ) > 1 ) : ?>
-		<div class="pv-hero-dots" role="tablist" aria-label="Foto's">
+		<div class="pv-hero-dots" aria-label="Foto's">
 			<?php foreach ( $heroes as $n => $hid ) : ?>
-				<button type="button" class="<?php echo 0 === $n ? 'is-active' : ''; ?>" aria-label="Foto <?php echo (int) $n + 1; ?>"></button>
+				<button type="button" class="<?php echo 0 === $n ? 'is-active' : ''; ?>" aria-label="Toon foto <?php echo (int) $n + 1; ?>"<?php echo 0 === $n ? ' aria-current="true"' : ''; ?>></button>
 			<?php endforeach; ?>
 		</div>
 	<?php endif; ?>
@@ -36,7 +36,8 @@ $events  = pv_has_plugin() ? hsv_get_wedstrijden( array( 'limit' => 4, 'only_wed
 			<?php if ( get_theme_mod( 'pv_hero_kicker', 'Hippische sportvereniging · Reuver' ) ) : ?>
 				<p class="pv-kicker"><?php echo esc_html( get_theme_mod( 'pv_hero_kicker', 'Hippische sportvereniging · Reuver' ) ); ?></p>
 			<?php endif; ?>
-			<h1><?php echo esc_html( get_theme_mod( 'pv_hero_title', 'Indoorwedstrijden 2026' ) ); ?></h1>
+			<?php $pv_h1 = trim( (string) get_theme_mod( 'pv_hero_title', 'Indoorwedstrijden 2026' ) ); ?>
+			<h1<?php echo '' === $pv_h1 ? ' class="visually-hidden"' : ''; ?>><?php echo esc_html( '' !== $pv_h1 ? $pv_h1 : get_bloginfo( 'name' ) ); ?></h1>
 			<p class="pv-hero-text"><?php echo esc_html( get_theme_mod( 'pv_hero_text', "Springen en dressuur voor paarden en pony's op onze accommodatie aan de Bergerhofweg." ) ); ?></p>
 			<div class="pv-hero-actions">
 				<?php if ( pv_has_plugin() ) : ?>
