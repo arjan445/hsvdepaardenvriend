@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.8.3
+Version:      2.9.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -79,6 +79,7 @@ h1, h2, h3, h4 { font-family: var(--pv-serif); font-weight: 700; color: var(--pv
 .pv-nav-item.is-active > .pv-nav-link { font-weight: 700; }
 .pv-nav-item.has-sub > .pv-nav-link { padding-right: 4px; }
 .pv-nav-item.has-sub > .pv-nav-link::after { right: 4px; }
+.pv-sub-toggle i { font-size: 11px; }
 .pv-sub-toggle { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 32px; margin-right: 6px; padding: 0; border: 0; background: none; color: var(--pv-muted); cursor: pointer; border-radius: 6px; transition: transform .25s, color .2s; }
 .pv-sub-toggle:focus-visible { outline: 2px solid var(--pv-lime); }
 .has-sub:hover > .pv-sub-toggle, .has-sub.is-open > .pv-sub-toggle, .has-sub:focus-within > .pv-sub-toggle { color: var(--pv-green); transform: rotate(180deg); }
@@ -88,7 +89,7 @@ h1, h2, h3, h4 { font-family: var(--pv-serif); font-weight: 700; color: var(--pv
 .has-sub::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 14px; }
 .has-sub:hover > .pv-sub, .has-sub:focus-within > .pv-sub, .has-sub.is-open > .pv-sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .pv-sub-link { position: relative; display: block; padding: 10px 34px 10px 14px; border-radius: 9px; font-family: var(--pv-sans); font-size: 15.5px; font-weight: 700; color: var(--pv-text); text-decoration: none !important; transition: background .15s, color .15s; }
-.pv-sub-link::after { content: "→"; position: absolute; right: 14px; top: 50%; transform: translate(-6px, -50%); opacity: 0; transition: opacity .15s, transform .2s; color: var(--pv-green); }
+.pv-sub-link::after { content: "\f061"; font-family: "Font Awesome 7 Free"; font-weight: 900; font-size: 12px; position: absolute; right: 14px; top: 50%; transform: translate(-6px, -50%); opacity: 0; transition: opacity .15s, transform .2s; color: var(--pv-green); }
 .pv-sub-link:hover, .pv-sub-item.is-active > .pv-sub-link { background: #f2f7e7; color: var(--pv-green); }
 .pv-sub-link:hover::after { opacity: 1; transform: translate(0, -50%); }
 
@@ -324,13 +325,13 @@ body { overflow-x: clip; }
 .pv-footer-logo img { display: block; width: auto; height: 64px; }
 .pv-footer-logos .pv-footer-logo { margin-top: 22px; }
 .pv-footer-contact li { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; }
-.pv-footer-contact svg { flex: 0 0 18px; width: 18px; height: 18px; margin-top: 4px; fill: none; stroke: var(--pv-lime); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pv-footer-contact i { flex: 0 0 18px; width: 18px; margin-top: 5px; text-align: center; font-size: 15px; color: var(--pv-lime); }
 .pv-footer-more { font-family: var(--pv-sans); font-size: 13.5px; font-weight: 700; }
 .pv-footer-links { columns: 2; column-gap: 28px; }
 .pv-footer-links li { break-inside: avoid; margin: 0 0 8px; }
 .pv-footer-links a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
-.pv-footer-links a::before { content: ""; width: 6px; height: 6px; border-right: 1.8px solid var(--pv-lime); border-bottom: 1.8px solid var(--pv-lime); transform: rotate(-45deg); transition: transform .2s; }
-.pv-footer-links a:hover::before { transform: translateX(3px) rotate(-45deg); }
+.pv-footer-links a::before { content: "\f105"; font-family: "Font Awesome 7 Free"; font-weight: 900; font-size: 12px; color: var(--pv-lime); transition: transform .2s; }
+.pv-footer-links a:hover::before { transform: translateX(3px); }
 .pv-footer-brand { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
 .pv-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: 44px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.16); font-family: var(--pv-sans); font-size: 13.5px; color: #cdd4c3; }
 .pv-credit a { font-weight: 700; }

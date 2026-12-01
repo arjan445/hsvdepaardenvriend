@@ -46,25 +46,25 @@ $c = pv_contact();
 				<ul class="pv-footer-contact">
 					<?php if ( $c['address'] ) : ?>
 						<li>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+							<i class="fa-solid fa-location-dot" aria-hidden="true"></i>
 							<span><?php echo nl2br( esc_html( $c['address'] ) ); ?><br><a class="pv-footer-more" href="<?php echo esc_url( pv_route_url() ); ?>" target="_blank" rel="noopener">route plannen</a></span>
 						</li>
 					<?php endif; ?>
 					<?php if ( $c['phone'] ) : ?>
 						<li>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+							<i class="fa-solid fa-phone" aria-hidden="true"></i>
 							<a href="<?php echo esc_attr( pv_tel_href( $c['phone'] ) ); ?>"><?php echo esc_html( $c['phone'] ); ?></a>
 						</li>
 					<?php endif; ?>
 					<?php if ( $c['email'] ) : ?>
 						<li>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+							<i class="fa-solid fa-envelope" aria-hidden="true"></i>
 							<a href="mailto:<?php echo esc_attr( antispambot( $c['email'] ) ); ?>"><?php echo esc_html( antispambot( $c['email'] ) ); ?></a>
 						</li>
 					<?php endif; ?>
 					<?php if ( $c['facebook'] ) : ?>
 						<li>
-							<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v7h4v-7h3l1-4h-4V8z"/></svg>
+							<i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
 							<a href="<?php echo esc_url( $c['facebook'] ); ?>" target="_blank" rel="noopener">Volg ons op Facebook</a>
 						</li>
 					<?php endif; ?>

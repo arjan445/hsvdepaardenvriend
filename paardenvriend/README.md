@@ -60,6 +60,10 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - Een menu-item met de CSS-klasse `pv-cta` (Weergave → Menu's → Schermopties → CSS-klassen) wordt een groene knop.
 - Footer in drie kolommen: logo (+ bondslogo), contactgegevens, snelle links (Footermenu, anders het hoofdmenu). Onderaan: "Development by Bongersonline.nl".
 
+## Iconen
+
+- Font Awesome Free 7 (solid + brands) staat lokaal in `assets/vendor/fontawesome` (geen CDN). Gebruik: `<i class="fa-solid fa-download"></i>`. De plugin HSV Wedstrijden gebruikt dezelfde iconen.
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.

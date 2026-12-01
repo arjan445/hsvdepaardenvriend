@@ -48,7 +48,12 @@ add_action( 'after_setup_theme', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'pv-fonts', PV_URI . '/assets/fonts.css', array(), PV_VERSION );
 	wp_enqueue_style( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css', array(), '5.3.3' );
-	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap', 'pv-fonts' ), PV_VERSION );
+	/* Font Awesome Free (solid + brands), lokaal meegeleverd: geen externe CDN. */
+	$fa = PV_URI . '/assets/vendor/fontawesome/css/';
+	wp_enqueue_style( 'font-awesome', $fa . 'fontawesome.min.css', array(), '7.3.1' );
+	wp_enqueue_style( 'font-awesome-solid', $fa . 'solid.min.css', array( 'font-awesome' ), '7.3.1' );
+	wp_enqueue_style( 'font-awesome-brands', $fa . 'brands.min.css', array( 'font-awesome' ), '7.3.1' );
+	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap', 'pv-fonts', 'font-awesome-solid' ), PV_VERSION );
 	wp_enqueue_script( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', array(), '5.3.3', array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_enqueue_script( 'pv-nav', PV_URI . '/assets/nav.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	if ( is_front_page() && count( pv_hero_images() ) > 1 ) {

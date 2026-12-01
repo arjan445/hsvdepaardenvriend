@@ -37,7 +37,7 @@ class PV_Nav_Walker extends Walker_Nav_Menu {
 		$output .= '<li class="' . esc_attr( implode( ' ', $li ) ) . '">';
 		$output .= '<a class="' . ( 0 === $depth ? 'pv-nav-link' : 'pv-sub-link' ) . '" href="' . esc_url( $item->url ) . '"' . $target . $current . '>' . esc_html( $item->title ) . '</a>';
 		if ( $has_children && 0 === $depth ) {
-			$output .= '<button class="pv-sub-toggle" type="button" aria-expanded="false" aria-label="Submenu ' . esc_attr( $item->title ) . '"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+			$output .= '<button class="pv-sub-toggle" type="button" aria-expanded="false" aria-label="Submenu ' . esc_attr( $item->title ) . '"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>';
 		}
 	}
 }
