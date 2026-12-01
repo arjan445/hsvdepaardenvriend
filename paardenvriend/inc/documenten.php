@@ -391,7 +391,7 @@ function pv_documenten_html( $atts = array() ) {
 				continue;
 			}
 			printf(
-				'<li><a class="pv-doc" href="%1$s" target="_blank" rel="noopener"><span class="pv-doc-icon is-%2$s" aria-hidden="true">%3$s</span><span class="pv-doc-body"><span class="pv-doc-title">%4$s</span>%5$s<span class="pv-doc-meta">%6$s</span></span><span class="pv-doc-go" aria-hidden="true">↓</span></a></li>',
+				'<li><a class="pv-doc" href="%1$s" target="_blank" rel="noopener"><span class="pv-doc-icon is-%2$s" aria-hidden="true">%3$s</span><span class="pv-doc-body"><span class="pv-doc-title">%4$s</span>%5$s<span class="pv-doc-meta">%6$s</span></span><span class="pv-doc-go" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg></span></a></li>',
 				esc_url( pv_doc_link( $d ) ),
 				esc_attr( in_array( $info['ext'], array( 'doc', 'docx' ), true ) ? 'word' : ( in_array( $info['ext'], array( 'xls', 'xlsx' ), true ) ? 'excel' : 'pdf' ) ),
 				esc_html( strtoupper( 'docx' === $info['ext'] ? 'doc' : ( 'xlsx' === $info['ext'] ? 'xls' : $info['ext'] ) ) ),
