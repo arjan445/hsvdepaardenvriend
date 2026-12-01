@@ -30,36 +30,34 @@
 	</div>
 <?php endif; ?>
 
-<header class="pv-header">
-	<nav class="navbar navbar-expand-lg" aria-label="Hoofdmenu">
-		<div class="container">
-			<a class="navbar-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-				<?php
-				$logo_id = get_theme_mod( 'custom_logo' );
-				if ( $logo_id ) {
-					echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'pv-logo', 'alt' => get_bloginfo( 'name' ) ) );
-				} else {
-					printf( '<img class="pv-logo" src="%s" alt="%s" width="330" height="180">', esc_url( PV_URI . '/assets/img/logo-hsv.jpg' ), esc_attr( get_bloginfo( 'name' ) ) );
-				}
-				?>
-			</a>
-			<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pvNav" aria-controls="pvNav" aria-expanded="false" aria-label="Menu openen">
-				<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-			</button>
-			<div class="collapse navbar-collapse" id="pvNav">
-				<?php
-				wp_nav_menu( array(
-					'theme_location' => 'primary',
-					'container'      => false,
-					'menu_class'     => 'navbar-nav ms-auto',
-					'depth'          => 2,
-					'walker'         => new PV_Nav_Walker(),
-					'fallback_cb'    => 'pv_fallback_menu',
-				) );
-				?>
-			</div>
-		</div>
-	</nav>
+<header class="pv-header" id="pvHeader">
+	<div class="container pv-header-inner">
+		<a class="pv-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
+			<?php
+			$logo_id = get_theme_mod( 'custom_logo' );
+			if ( $logo_id ) {
+				echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'pv-logo', 'alt' => get_bloginfo( 'name' ) ) );
+			} else {
+				printf( '<img class="pv-logo" src="%s" alt="%s" width="330" height="180">', esc_url( PV_URI . '/assets/img/logo-hsv.jpg' ), esc_attr( get_bloginfo( 'name' ) ) );
+			}
+			?>
+		</a>
+		<button class="pv-burger" type="button" aria-controls="pvNav" aria-expanded="false" aria-label="Menu openen">
+			<span></span><span></span><span></span>
+		</button>
+		<nav class="pv-nav-wrap" id="pvNav" aria-label="Hoofdmenu">
+			<?php
+			wp_nav_menu( array(
+				'theme_location' => 'primary',
+				'container'      => false,
+				'menu_class'     => 'pv-nav',
+				'depth'          => 2,
+				'walker'         => new PV_Nav_Walker(),
+				'fallback_cb'    => 'pv_fallback_menu',
+			) );
+			?>
+		</nav>
+	</div>
 </header>
 
 <main id="main">

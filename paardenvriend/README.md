@@ -48,6 +48,12 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 
 - Stijl voor CF7-formulieren zit in het thema. Velden in een `<div class="pv-cf-grid">` komen naast elkaar (op mobiel onder elkaar).
 
+## Menu en footer
+
+- Eigen menu (geen Bootstrap-navbar): submenu opent bij hover/focus op desktop, met het pijltje op mobiel. Hoofditems met submenu zijn gewone links.
+- Een menu-item met de CSS-klasse `pv-cta` (Weergave → Menu's → Schermopties → CSS-klassen) wordt een groene knop.
+- Footer in drie kolommen: logo (+ bondslogo), contactgegevens, snelle links (Footermenu, anders het hoofdmenu). Onderaan: "Development by Bongersonline.nl".
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.
