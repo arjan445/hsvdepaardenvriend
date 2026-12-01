@@ -28,6 +28,34 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		$wp_customize->add_control( $id, array( 'label' => $f[0], 'section' => 'pv_contact', 'type' => $f[1] ) );
 	}
 
+	$wp_customize->add_setting( 'pv_map_address', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );
+	$wp_customize->add_control( 'pv_map_address', array(
+		'label'       => 'Adres voor kaart en route (contactpagina)',
+		'description' => 'Leeg = het adres hierboven.',
+		'section'     => 'pv_contact',
+		'type'        => 'text',
+	) );
+
+	/* Footer: logo van de bond */
+	$wp_customize->add_section( 'pv_footer', array( 'title' => 'Footer', 'priority' => 35 ) );
+	$wp_customize->add_setting( 'pv_footer_logo', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'pv_footer_logo', array(
+		'label'       => 'Logo in de footer',
+		'description' => 'Leeg = het meegeleverde KNHS-logo.',
+		'section'     => 'pv_footer',
+		'mime_type'   => 'image',
+	) ) );
+	$footer = array(
+		'pv_footer_logo_url' => array( 'Link bij het logo', 'url', 'esc_url_raw', 'https://www.knhs.nl/' ),
+		'pv_footer_logo_alt' => array( 'Omschrijving (alt-tekst)', 'text', 'sanitize_text_field', 'Aangesloten bij de KNHS' ),
+	);
+	foreach ( $footer as $id => $f ) {
+		$wp_customize->add_setting( $id, array( 'default' => $f[3], 'sanitize_callback' => $f[2] ) );
+		$wp_customize->add_control( $id, array( 'label' => $f[0], 'section' => 'pv_footer', 'type' => $f[1] ) );
+	}
+	$wp_customize->add_setting( 'pv_footer_logo_hide', array( 'default' => false, 'sanitize_callback' => 'wp_validate_boolean' ) );
+	$wp_customize->add_control( 'pv_footer_logo_hide', array( 'label' => 'Logo niet tonen', 'section' => 'pv_footer', 'type' => 'checkbox' ) );
+
 	/* Homepage */
 	$wp_customize->add_section( 'pv_home', array( 'title' => 'Homepage', 'priority' => 25 ) );
 	$wp_customize->add_setting( 'pv_notice', array( 'default' => '', 'sanitize_callback' => 'sanitize_text_field' ) );

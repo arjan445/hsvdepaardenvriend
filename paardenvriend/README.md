@@ -37,6 +37,13 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - Word/Excel mag, maar de beheerder krijgt een tip om in Word "Opslaan als PDF" te gebruiken.
 - Shortcode: `[documenten]` (alles, per groep) of `[documenten groep="reglementen"]`.
 
+## Contactpagina en footer
+
+- `page-contact.php` (pagina met slug `contact`): Google Maps over de volle breedte met knop "Route plannen", daaronder de inhoud op volle containerbreedte.
+- Adres voor kaart/route: Customizer → Verenigingsgegevens (leeg = het gewone adres).
+- Volle-breedte blokken (`alignfull`) werken in de inhoud; de groep met klasse `pv-contactbalk` wordt de groene contactbalk.
+- KNHS-logo in de footer op elke pagina (meegeleverd); vervangen, link aanpassen of uitzetten via Customizer → Footer.
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.

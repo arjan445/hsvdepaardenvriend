@@ -91,6 +91,38 @@ function pv_contact() {
 	);
 }
 
+/** Adres voor de kaart en de routelink (Customizer, anders het adres op één regel). */
+function pv_map_query() {
+	$q = trim( (string) get_theme_mod( 'pv_map_address', '' ) );
+	if ( '' === $q ) {
+		$q = trim( preg_replace( '/\s*\n\s*/', ', ', pv_contact()['address'] ) );
+	}
+	return $q;
+}
+
+function pv_route_url() {
+	return 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode( pv_map_query() );
+}
+
+/** Logo van de bond in de footer (standaard KNHS; aan te passen of uit te zetten in de Customizer). */
+function pv_footer_logo_html() {
+	if ( get_theme_mod( 'pv_footer_logo_hide', false ) ) {
+		return '';
+	}
+	$id  = (int) get_theme_mod( 'pv_footer_logo', 0 );
+	$alt = (string) get_theme_mod( 'pv_footer_logo_alt', 'Aangesloten bij de KNHS' );
+	$url = (string) get_theme_mod( 'pv_footer_logo_url', 'https://www.knhs.nl/' );
+	$img = $id
+		? wp_get_attachment_image( $id, 'medium', false, array( 'alt' => $alt, 'loading' => 'lazy' ) )
+		: sprintf( '<img src="%s" width="119" height="140" alt="%s" loading="lazy">', esc_url( PV_URI . '/assets/img/knhs.webp' ), esc_attr( $alt ) );
+	if ( ! $img ) {
+		return '';
+	}
+	return $url
+		? sprintf( '<a class="pv-footer-logo" href="%s" target="_blank" rel="noopener" title="%s">%s</a>', esc_url( $url ), esc_attr( $alt ), $img )
+		: '<span class="pv-footer-logo" title="' . esc_attr( $alt ) . '">' . $img . '</span>';
+}
+
 function pv_tel_href( $phone ) {
 	$digits = preg_replace( '/[^\d+]/', '', $phone );
 	return 'tel:' . ( 0 === strpos( $digits, '0' ) ? '+31' . substr( $digits, 1 ) : $digits );

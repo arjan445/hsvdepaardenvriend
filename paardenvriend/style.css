@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.4.0
+Version:      2.5.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -181,11 +181,52 @@ a.pv-sponsor:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translat
 .pv-doc-go { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--pv-soft); color: var(--pv-green); font-weight: 700; }
 .pv-doc:hover .pv-doc-go { background: var(--pv-green); color: #fff; }
 
+/* Volle breedte uit de editor (alignfull) en brede inhoud */
+body { overflow-x: clip; }
+.pv-content-wide { max-width: none; }
+.entry-content .alignfull { width: 100vw; max-width: 100vw; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); }
+.entry-content .alignwide { max-width: 1100px; }
+
+/* Contactpagina */
+.pv-map { position: relative; height: 380px; background: #e9ebe4; }
+.pv-map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.85); }
+.pv-map-route { position: absolute; right: 24px; bottom: 24px; background: var(--pv-green); color: #fff; font-family: var(--pv-sans); font-weight: 700; padding: 10px 18px; border-radius: 4px; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.pv-map-route:hover { background: var(--pv-green-dark); color: #fff; }
+.pv-page-contact .pv-page-head { margin-bottom: 28px; }
+.pv-page-contact .wp-block-columns { gap: 32px 48px; margin: 0 0 40px; }
+.pv-page-contact .wp-block-column > h2:first-child { font-size: 26px; margin-top: 0; padding-bottom: 8px; border-bottom: 3px solid var(--pv-lime); display: inline-block; }
+.pv-page-contact .wp-block-table { margin: 0; }
+.pv-page-contact .wp-block-table table, .pv-page-contact .wp-block-table td { border: 0; }
+.pv-page-contact .wp-block-table td { padding: 9px 8px 9px 0; border-bottom: 1px solid var(--pv-border); }
+.pv-page-contact .wp-block-table td:last-child { color: var(--pv-muted); text-align: right; }
+.pv-contactbalk { background: var(--pv-green); color: #fff; padding: 36px 0 !important; margin-top: 8px !important; margin-bottom: 48px !important; }
+.pv-contactbalk > .wp-block-group__inner-container, .pv-contactbalk > .wp-block-columns { width: 100%; margin: 0 auto !important; padding: 0 12px; }
+@media (min-width: 576px) { .pv-contactbalk > .wp-block-group__inner-container, .pv-contactbalk > .wp-block-columns { max-width: 540px; } }
+@media (min-width: 768px) { .pv-contactbalk > .wp-block-group__inner-container, .pv-contactbalk > .wp-block-columns { max-width: 720px; } }
+@media (min-width: 992px) { .pv-contactbalk > .wp-block-group__inner-container, .pv-contactbalk > .wp-block-columns { max-width: 960px; } }
+@media (min-width: 1200px) { .pv-contactbalk > .wp-block-group__inner-container, .pv-contactbalk > .wp-block-columns { max-width: 1140px; } }
+@media (min-width: 1400px) { .pv-contactbalk > .wp-block-group__inner-container, .pv-contactbalk > .wp-block-columns { max-width: 1320px; } }
+.pv-contactbalk .wp-block-columns { margin-bottom: 0 !important; gap: 24px 48px; }
+.pv-contactbalk h3 { color: #fff; font-family: var(--pv-sans); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin: 0 0 6px; }
+.pv-contactbalk p { margin: 0; line-height: 1.5; }
+.pv-contactbalk .pv-groot { font-size: 22px; font-weight: 700; }
+.pv-contactbalk a { color: #fff; text-decoration-color: rgba(255,255,255,.5); }
+.pv-contactbalk .pv-klein { font-size: 14px; opacity: .85; margin-top: 4px; }
+.pv-contactbalk .wp-block-button__link { background: #fff !important; color: var(--pv-green) !important; font-family: var(--pv-sans); font-weight: 700; border-radius: 4px; padding: 10px 20px; text-decoration: none; }
+@media (max-width: 767.98px) {
+	.pv-map { height: 260px; }
+	.pv-map-route { right: 12px; bottom: 12px; }
+	.pv-contactbalk { padding: 28px 0 !important; }
+}
+
 /* Footer */
 .pv-footer { background: var(--pv-footer); color: #eef0e8; padding: 44px 0 24px; font-size: 15px; line-height: 1.7; }
 .pv-footer a { color: #fff; }
 .pv-footer ul { list-style: none; margin: 0; padding: 0; }
 .pv-footer-brand { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+.pv-footer-logo { display: inline-block; margin-top: 8px; padding: 6px; background: #fff; border-radius: 6px; line-height: 0; transition: transform .15s; }
+.pv-footer-logo:hover { transform: translateY(-2px); }
+.pv-footer-logo img { display: block; width: auto; height: 70px; }
 .pv-footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 28px; padding-top: 14px; border-top: 1px solid #6e7b66; font-family: var(--pv-sans); font-size: 13px; color: #dfe3d8; }
 
 /* Toegankelijkheid */

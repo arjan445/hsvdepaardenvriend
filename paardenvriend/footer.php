@@ -29,6 +29,7 @@ $c = pv_contact();
 				<?php if ( $c['address'] ) : ?>
 					<p><?php echo nl2br( esc_html( $c['address'] ) ); ?></p>
 				<?php endif; ?>
+				<?php echo pv_footer_logo_html(); // phpcs:ignore ?>
 			</div>
 			<div class="col-sm-6 col-md-3">
 				<ul>
