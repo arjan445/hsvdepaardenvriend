@@ -48,6 +48,12 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 
 - Stijl voor CF7-formulieren zit in het thema. Velden in een `<div class="pv-cf-grid">` komen naast elkaar (op mobiel onder elkaar).
 
+## Homepage
+
+- Customizer → Homepage: **Kopfoto 1 t/m 5**. Met meer dan één foto wordt de kop een slider (wisselt elke 6 s, puntjes, swipen op mobiel, pauze bij hover).
+- **Blok "Inschrijven"** met een echte editor (vet, lijst, links). Leeg = blok en knop "Hoe schrijf ik in?" verborgen.
+- De seizoenskalender-optie is vervallen.
+
 ## Menu en footer
 
 - Eigen menu (geen Bootstrap-navbar): submenu opent bij hover/focus op desktop, met het pijltje op mobiel. Hoofditems met submenu zijn gewone links.

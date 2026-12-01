@@ -51,6 +51,9 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap', 'pv-fonts' ), PV_VERSION );
 	wp_enqueue_script( 'bootstrap', 'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js', array(), '5.3.3', array( 'strategy' => 'defer', 'in_footer' => true ) );
 	wp_enqueue_script( 'pv-nav', PV_URI . '/assets/nav.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	if ( is_front_page() && count( pv_hero_images() ) > 1 ) {
+		wp_enqueue_script( 'pv-hero', PV_URI . '/assets/hero.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
+	}
 } );
 
 /* Lettertypes vooraf laden (staan lokaal: geen Google Fonts, dus AVG-vriendelijk). */

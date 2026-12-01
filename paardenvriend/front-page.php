@@ -7,15 +7,29 @@
 
 get_header();
 
-$hero_id = absint( get_theme_mod( 'pv_hero_image' ) );
-$season  = absint( get_theme_mod( 'pv_season_image' ) );
-$signup  = (string) get_theme_mod( 'pv_signup', pv_default_signup_html() );
+$heroes = pv_hero_images();
+$signup = pv_signup_html();
 $events  = pv_has_plugin() ? hsv_get_wedstrijden( array( 'limit' => 4, 'only_wedstrijden' => true ) ) : array();
 ?>
 
-<section class="pv-hero<?php echo $hero_id ? ' has-image' : ''; ?>">
-	<?php if ( $hero_id ) : ?>
-		<?php echo wp_get_attachment_image( $hero_id, 'full', false, array( 'class' => 'pv-hero-img', 'alt' => '', 'fetchpriority' => 'high', 'sizes' => '100vw' ) ); ?>
+<section class="pv-hero<?php echo $heroes ? ' has-image' : ''; ?><?php echo count( $heroes ) > 1 ? ' is-slider' : ''; ?>">
+	<?php foreach ( $heroes as $n => $hid ) : ?>
+		<?php
+		echo wp_get_attachment_image( $hid, 'full', false, array(
+			'class'         => 'pv-hero-img' . ( 0 === $n ? ' is-active' : '' ),
+			'alt'           => '',
+			'sizes'         => '100vw',
+			'loading'       => 0 === $n ? 'eager' : 'lazy',
+			'fetchpriority' => 0 === $n ? 'high' : 'low',
+		) );
+		?>
+	<?php endforeach; ?>
+	<?php if ( count( $heroes ) > 1 ) : ?>
+		<div class="pv-hero-dots" role="tablist" aria-label="Foto's">
+			<?php foreach ( $heroes as $n => $hid ) : ?>
+				<button type="button" class="<?php echo 0 === $n ? 'is-active' : ''; ?>" aria-label="Foto <?php echo (int) $n + 1; ?>"></button>
+			<?php endforeach; ?>
+		</div>
 	<?php endif; ?>
 	<div class="pv-hero-inner">
 		<div class="container">
@@ -53,22 +67,13 @@ $events  = pv_has_plugin() ? hsv_get_wedstrijden( array( 'limit' => 4, 'only_wed
 				<p class="pv-muted">Er staan op dit moment geen wedstrijden gepland.</p>
 			<?php endif; ?>
 
-			<?php if ( $season ) : ?>
-				<figure class="pv-season">
-					<?php echo wp_get_attachment_image( $season, 'large', false, array( 'alt' => trim( (string) get_post_meta( $season, '_wp_attachment_image_alt', true ) ) ? get_post_meta( $season, '_wp_attachment_image_alt', true ) : 'Seizoenskalender' ) ); ?>
-				</figure>
-			<?php endif; ?>
 		</div>
 
 		<aside class="col-lg-4">
 			<?php if ( $signup ) : ?>
 				<div class="pv-box" id="inschrijven">
 					<h2>Inschrijven</h2>
-					<ul>
-						<?php foreach ( array_filter( array_map( 'trim', explode( "\n", $signup ) ) ) as $line ) : ?>
-							<li><?php echo wp_kses_post( $line ); ?></li>
-						<?php endforeach; ?>
-					</ul>
+					<div class="pv-box-content"><?php echo $signup; // phpcs:ignore -- al door wp_kses_post ?></div>
 				</div>
 			<?php endif; ?>
 			<?php if ( pv_has_plugin() ) : ?>

@@ -10,8 +10,91 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function pv_default_signup_html() {
-	return "<strong>Springen</strong> (oefen én KNHS) via <a href=\"https://www.equicompetition.nl\">Equicompetition</a>\n<strong>Oefendressuur</strong> via mail aan Cherida\n<strong>KNHS-dressuur</strong> via <a href=\"https://mijn.knhs.nl\">MijnKNHS</a>\n<strong>Trainen</strong> in de binnen- of buitenbaan via app aan Angelique";
+	return "<ul>\n<li><strong>Springen</strong> (oefen én KNHS) via <a href=\"https://www.equicompetition.nl\">Equicompetition</a></li>\n<li><strong>Oefendressuur</strong> via mail aan Cherida</li>\n<li><strong>KNHS-dressuur</strong> via <a href=\"https://mijn.knhs.nl\">MijnKNHS</a></li>\n<li><strong>Trainen</strong> in de binnen- of buitenbaan via app aan Angelique</li>\n</ul>";
 }
+
+/**
+ * Inhoud van het blok "Inschrijven" als HTML. Oude waarden (één regel per punt, zonder
+ * HTML-lijst of alinea's) worden nog als lijst getoond.
+ */
+function pv_signup_normalize( $v ) {
+	$v = trim( (string) $v );
+	if ( '' !== $v && ! preg_match( '#<(ul|ol|p|h[2-6])[\s>]#i', $v ) ) {
+		$lines = array_filter( array_map( 'trim', explode( "\n", $v ) ) );
+		$v     = "<ul>\n<li>" . implode( "</li>\n<li>", $lines ) . "</li>\n</ul>";
+	}
+	return $v;
+}
+
+function pv_signup_html() {
+	$v = pv_signup_normalize( get_theme_mod( 'pv_signup', pv_default_signup_html() ) );
+	return '' === $v ? '' : wp_kses_post( wpautop( $v ) );
+}
+
+/** Kopfoto's voor de slider (1–5). */
+function pv_hero_images() {
+	$ids = array();
+	foreach ( array( 'pv_hero_image', 'pv_hero_image_2', 'pv_hero_image_3', 'pv_hero_image_4', 'pv_hero_image_5' ) as $key ) {
+		$id = absint( get_theme_mod( $key ) );
+		if ( $id && wp_attachment_is_image( $id ) ) {
+			$ids[] = $id;
+		}
+	}
+	return $ids;
+}
+
+/* Customizer-veld met een echte editor (vet, lijst, links). */
+add_action( 'customize_register', function ( $wp_customize ) {
+	if ( class_exists( 'PV_Editor_Control' ) ) {
+		return;
+	}
+	class PV_Editor_Control extends WP_Customize_Control {
+		public $type = 'pv_editor';
+		public function render_content() {
+			?>
+			<label>
+				<?php if ( $this->label ) : ?><span class="customize-control-title"><?php echo esc_html( $this->label ); ?></span><?php endif; ?>
+				<?php if ( $this->description ) : ?><span class="description customize-control-description"><?php echo esc_html( $this->description ); ?></span><?php endif; ?>
+			</label>
+			<textarea id="<?php echo esc_attr( 'pv-editor-' . $this->id ); ?>" class="pv-editor-field" rows="10" <?php $this->link(); ?>><?php echo esc_textarea( pv_signup_normalize( $this->value() ) ); ?></textarea>
+			<?php
+		}
+	}
+}, 1 );
+
+add_action( 'customize_controls_enqueue_scripts', function () {
+	wp_enqueue_editor();
+	wp_add_inline_script( 'customize-controls', <<<'JS'
+wp.customize.bind('ready', function () {
+	wp.customize.control.each(function (control) {
+		if (control.params.type !== 'pv_editor') { return; }
+		var started = false;
+		function start() {
+			if (started) { return; }
+			started = true;
+			var id = 'pv-editor-' + control.id;
+			wp.editor.initialize(id, {
+				tinymce: {
+					wpautop: true,
+					height: 220,
+					toolbar1: 'bold,italic,bullist,numlist,link,unlink,undo,redo',
+					setup: function (ed) {
+						ed.on('change keyup undo redo', function () { ed.save(); control.setting.set(ed.getContent()); });
+					}
+				},
+				quicktags: { buttons: 'strong,em,ul,ol,li,link' }
+			});
+			document.getElementById(id).addEventListener('input', function (e) { control.setting.set(e.target.value); });
+		}
+		wp.customize.section(control.section(), function (sec) {
+			if (sec.expanded()) { start(); }
+			sec.expanded.bind(function (open) { if (open) { setTimeout(start, 50); } });
+		});
+	});
+});
+JS
+	);
+} );
 
 add_action( 'customize_register', function ( $wp_customize ) {
 	/* Verenigingsgegevens */
@@ -63,29 +146,29 @@ add_action( 'customize_register', function ( $wp_customize ) {
 	$wp_customize->add_setting( 'pv_notice_url', array( 'default' => '', 'sanitize_callback' => 'esc_url_raw' ) );
 	$wp_customize->add_control( 'pv_notice_url', array( 'label' => 'Link bij mededeling', 'section' => 'pv_home', 'type' => 'url' ) );
 
-	$wp_customize->add_setting( 'pv_hero_image', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'pv_hero_image', array(
-		'label'       => 'Kopfoto',
-		'description' => 'Liggende foto, minimaal 1920 px breed.',
-		'section'     => 'pv_home',
-		'mime_type'   => 'image',
-	) ) );
+	foreach ( array( 'pv_hero_image', 'pv_hero_image_2', 'pv_hero_image_3', 'pv_hero_image_4', 'pv_hero_image_5' ) as $n => $key ) {
+		$wp_customize->add_setting( $key, array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
+		$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, $key, array(
+			'label'       => 'Kopfoto ' . ( $n + 1 ),
+			'description' => 0 === $n ? 'Liggende foto\'s, minimaal 1920 px breed. Met meer dan één foto wisselen ze elkaar af (slider).' : '',
+			'section'     => 'pv_home',
+			'mime_type'   => 'image',
+		) ) );
+	}
 	$home = array(
 		'pv_hero_kicker' => array( 'Regel boven de kop', 'text', 'sanitize_text_field', 'Hippische sportvereniging · Reuver' ),
 		'pv_hero_title'  => array( 'Kop', 'text', 'sanitize_text_field', 'Indoorwedstrijden 2026' ),
 		'pv_hero_text'   => array( 'Tekst onder de kop', 'textarea', 'sanitize_textarea_field', "Springen en dressuur voor paarden en pony's op onze accommodatie aan de Bergerhofweg." ),
-		'pv_signup'      => array( 'Blok "Inschrijven" (één regel per punt, links en <strong> toegestaan)', 'textarea', 'wp_kses_post', pv_default_signup_html() ),
 	);
 	foreach ( $home as $id => $f ) {
 		$wp_customize->add_setting( $id, array( 'default' => $f[3], 'sanitize_callback' => $f[2] ) );
 		$wp_customize->add_control( $id, array( 'label' => $f[0], 'section' => 'pv_home', 'type' => $f[1] ) );
 	}
-	$wp_customize->add_setting( 'pv_season_image', array( 'default' => 0, 'sanitize_callback' => 'absint' ) );
-	$wp_customize->add_control( new WP_Customize_Media_Control( $wp_customize, 'pv_season_image', array(
-		'label'       => 'Seizoenskalender (afbeelding)',
-		'description' => 'Optioneel. Wordt op de homepage onder de wedstrijden getoond.',
+	$wp_customize->add_setting( 'pv_signup', array( 'default' => pv_default_signup_html(), 'sanitize_callback' => 'wp_kses_post' ) );
+	$wp_customize->add_control( new PV_Editor_Control( $wp_customize, 'pv_signup', array(
+		'label'       => 'Blok "Inschrijven"',
+		'description' => 'Leeg = blok en knop "Hoe schrijf ik in?" verborgen.',
 		'section'     => 'pv_home',
-		'mime_type'   => 'image',
 	) ) );
 	$wp_customize->add_setting( 'pv_sponsor_count', array( 'default' => 6, 'sanitize_callback' => 'absint' ) );
 	$wp_customize->add_control( 'pv_sponsor_count', array(

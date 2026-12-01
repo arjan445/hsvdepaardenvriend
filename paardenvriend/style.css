@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.7.0
+Version:      2.8.0
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -136,6 +136,14 @@ h1, h2, h3, h4 { font-family: var(--pv-serif); font-weight: 700; color: var(--pv
 /* Hero */
 .pv-hero { position: relative; background: #1d2a12; color: #fff; overflow: hidden; }
 .pv-hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; opacity: .55; }
+.pv-hero.is-slider .pv-hero-img { opacity: 0; transition: opacity 1.4s ease; }
+.pv-hero.is-slider .pv-hero-img.is-active { opacity: .55; animation: pv-kenburns 9s ease-out both; }
+@keyframes pv-kenburns { from { transform: scale(1.08); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .pv-hero.is-slider .pv-hero-img.is-active { animation: none; } }
+.pv-hero-dots { position: absolute; z-index: 2; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 10px; }
+.pv-hero-dots button { width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: rgba(255,255,255,.45); cursor: pointer; transition: background .3s, width .3s; }
+.pv-hero-dots button.is-active { width: 44px; background: var(--pv-lime); }
+.pv-hero-dots button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .pv-hero-inner { position: relative; padding: 96px 0; min-height: 420px; display: flex; align-items: center; }
 .pv-hero-inner .container { width: 100%; }
 .pv-kicker { font-family: var(--pv-sans); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #d9ecb3; margin: 0 0 10px; }
@@ -149,11 +157,13 @@ h1, h2, h3, h4 { font-family: var(--pv-serif); font-weight: 700; color: var(--pv
 .pv-home-main { padding-top: 56px; padding-bottom: 40px; }
 .pv-section-head { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .pv-section-head h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin: 0; }
-.pv-season { margin: 40px 0 0; }
-.pv-season img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--pv-border); }
 .pv-box { background: var(--pv-soft); border-left: 5px solid var(--pv-lime); padding: 22px 24px; font-family: var(--pv-sans); scroll-margin-top: 120px; }
 .pv-box h2 { font-size: 22px; margin: 0 0 14px; }
-.pv-box ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.45; color: #555; }
+.pv-box-content { font-size: 15px; line-height: 1.5; color: #555; }
+.pv-box-content > :last-child { margin-bottom: 0; }
+.pv-box-content p { margin: 0 0 12px; }
+.pv-box ul { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.pv-box ol { margin: 0 0 12px; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
 .pv-box strong { color: var(--pv-text); }
 .pv-latest { margin-top: 32px; }
 .pv-latest h2 { font-size: 22px; margin: 0 0 14px; }
