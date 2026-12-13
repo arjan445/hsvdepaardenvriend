@@ -41,16 +41,15 @@
 		}
 	});
 
-	var ticking = false;
-	function onScroll() {
-		header.classList.toggle('is-scrolled', window.scrollY > 8);
-		ticking = false;
-	}
-	window.addEventListener('scroll', function () {
-		if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
-	}, { passive: true });
-	/* Eerste controle in het volgende frame: scrollY lezen tijdens het laden dwingt anders een extra layout af. */
-	window.requestAnimationFrame(onScroll);
+	/* Schaduw zodra de pagina gescrold is. Met een IntersectionObserver op een markering bovenaan:
+	   geen scrollY/afmetingen opvragen, dus geen gedwongen layout (forced reflow). */
+	var mark = document.createElement('div');
+	mark.setAttribute('aria-hidden', 'true');
+	mark.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none;visibility:hidden';
+	document.body.prepend(mark);
+	new IntersectionObserver(function (entries) {
+		header.classList.toggle('is-scrolled', !entries[entries.length - 1].isIntersecting);
+	}).observe(mark);
 
 	window.matchMedia('(min-width: 992px)').addEventListener('change', function (m) {
 		if (m.matches) { setOpen(false); }

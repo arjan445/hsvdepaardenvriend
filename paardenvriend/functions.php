@@ -131,6 +131,29 @@ add_action( 'wp_head', function () {
 	}
 }, 1 );
 
+/* WebP iets sterker comprimeren (standaard 86): scheelt ±30% zonder zichtbaar verschil. */
+add_filter( 'wp_editor_set_quality', function ( $quality, $mime ) {
+	return 'image/webp' === $mime ? 75 : $quality;
+}, 10, 2 );
+
+/* Eenmalig: verkleinde versies van de kopfoto's opnieuw maken met de nieuwe compressie. */
+add_action( 'admin_init', function () {
+	if ( '1' === get_option( 'pv_hero_q75' ) || ! current_user_can( 'manage_options' ) || wp_doing_ajax() ) {
+		return;
+	}
+	update_option( 'pv_hero_q75', '1', false );
+	require_once ABSPATH . 'wp-admin/includes/image.php';
+	if ( function_exists( 'set_time_limit' ) ) {
+		@set_time_limit( 120 ); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
+	foreach ( pv_hero_images() as $id ) {
+		$file = get_attached_file( $id );
+		if ( $file && file_exists( $file ) ) {
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+		}
+	}
+} );
+
 /* Nieuwe uploads: verkleinde versies als WebP (kleiner dan JPG/PNG). */
 add_filter( 'image_editor_output_format', function ( $formats ) {
 	$formats['image/jpeg'] = 'image/webp';

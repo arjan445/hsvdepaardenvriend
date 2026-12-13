@@ -38,6 +38,9 @@
 	});
 
 	/* Volgende foto alvast laden */
-	if (slides[1] && slides[1].loading === 'lazy') { setTimeout(function () { slides[1].loading = 'eager'; }, 1500); }
+	/* (pas na het laden van de pagina, zodat de eerste weergave er geen last van heeft) */
+	function preloadNext() { if (slides[1] && slides[1].loading === 'lazy') { slides[1].loading = 'eager'; } }
+	if (document.readyState === 'complete') { setTimeout(preloadNext, 4000); }
+	else { window.addEventListener('load', function () { setTimeout(preloadNext, 4000); }); }
 	start();
 })();

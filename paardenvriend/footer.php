@@ -29,9 +29,14 @@ $c = pv_contact();
 					<?php
 					$pv_flogo = absint( get_theme_mod( 'pv_footer_clublogo' ) );
 					if ( $pv_flogo ) {
-						echo wp_get_attachment_image( $pv_flogo, 'medium', false, array( 'class' => 'pv-footer-clublogo', 'alt' => get_bloginfo( 'name' ), 'loading' => 'lazy' ) );
+						echo wp_get_attachment_image( $pv_flogo, 'medium', false, array( 'class' => 'pv-footer-clublogo', 'alt' => get_bloginfo( 'name' ), 'loading' => 'lazy', 'sizes' => '(min-width: 992px) 160px, 270px' ) );
 					} else {
-						printf( '<img class="pv-footer-clublogo" src="%s" alt="%s" width="497" height="274" loading="lazy" decoding="async">', esc_url( PV_URI . '/assets/img/logo-hsv-wit.webp' ), esc_attr( get_bloginfo( 'name' ) ) );
+						printf(
+							'<img class="pv-footer-clublogo" src="%1$s" srcset="%1$s 320w, %2$s 497w" sizes="(min-width: 992px) 160px, 270px" alt="%3$s" width="497" height="274" loading="lazy" decoding="async">',
+							esc_url( PV_URI . '/assets/img/logo-hsv-wit-320.webp' ),
+							esc_url( PV_URI . '/assets/img/logo-hsv-wit.webp' ),
+							esc_attr( get_bloginfo( 'name' ) )
+						);
 					}
 					?>
 				</a>
