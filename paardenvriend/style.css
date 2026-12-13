@@ -4,7 +4,7 @@ Theme URI:    https://hsvdepaardenvriend.nl
 Author:       Bongersonline
 Author URI:   https://bongersonline.nl
 Description:  Bootstrap 5-thema voor HSV De Paardenvriend (Reuver) met sponsoren. Agenda, startlijsten en uitslagen komen uit de plugin "HSV Wedstrijden".
-Version:      2.10.3
+Version:      2.10.4
 Requires at least: 6.4
 Requires PHP: 7.4
 Text Domain:  paardenvriend
@@ -229,6 +229,30 @@ a.pv-sponsor:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); transform: translat
 	.pv-tijdlijn-badge { margin: 0 0 10px; }
 	.pv-tijdlijn-badge::before { content: ""; position: absolute; left: -27px; top: 13px; width: 15px; height: 15px; border-radius: 50%; background: var(--pv-green); box-shadow: 0 0 0 4px #fff; }
 	.pv-tijdlijn-badge span { width: auto; height: 32px; padding: 0 14px; font-size: 16px; box-shadow: none; }
+}
+
+/* Geschiedenis: pagina met tijdlijn op volle breedte, intro strak uitgelijnd, tijdlijn als zigzag */
+.pv-content:has(.pv-tijdlijn) { max-width: none; }
+.entry-content .wp-block-media-text { align-items: center; margin-bottom: 40px; }
+.entry-content .wp-block-media-text.has-media-on-the-right .wp-block-media-text__content { padding: 0 48px 0 0; }
+.entry-content .wp-block-media-text:not(.has-media-on-the-right) .wp-block-media-text__content { padding: 0 0 0 48px; }
+.entry-content .wp-block-media-text__media img { border-radius: 8px; }
+@media (max-width: 600px) {
+	.entry-content .wp-block-media-text.is-stacked-on-mobile .wp-block-media-text__content { padding: 20px 0 0 !important; }
+}
+@media (min-width: 992px) {
+	.entry-content h2:has(+ .pv-tijdlijn) { text-align: center; margin-top: 56px; }
+	.pv-tijdlijn::before { left: calc(50% - 1.5px); }
+	.pv-tijdlijn-jaar { grid-template-columns: 1fr 96px 1fr; gap: 0 32px; padding-bottom: 36px; }
+	.pv-tijdlijn-badge { grid-column: 2; grid-row: 1; }
+	.pv-tijdlijn-items { grid-row: 1; }
+	.pv-tijdlijn-jaar:nth-child(odd) .pv-tijdlijn-items { grid-column: 3; }
+	.pv-tijdlijn-jaar:nth-child(even) .pv-tijdlijn-items { grid-column: 1; }
+	.pv-tijdlijn-jaar:nth-child(even) .pv-tijdlijn-item { border-left: 1px solid var(--pv-border); border-right: 4px solid var(--pv-lime); }
+	.pv-tijdlijn-item::before { content: ""; position: absolute; top: 18px; width: 32px; height: 3px; background: var(--pv-sage); }
+	.pv-tijdlijn-jaar:nth-child(odd) .pv-tijdlijn-items > .pv-tijdlijn-item:first-child::before { left: -37px; }
+	.pv-tijdlijn-jaar:nth-child(even) .pv-tijdlijn-items > .pv-tijdlijn-item:first-child::before { right: -37px; }
+	.pv-tijdlijn-items > .pv-tijdlijn-item:not(:first-child)::before { display: none; }
 }
 
 /* Documenten */
