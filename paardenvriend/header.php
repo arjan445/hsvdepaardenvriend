@@ -36,7 +36,7 @@
 			<?php
 			$logo_id = get_theme_mod( 'custom_logo' );
 			if ( $logo_id ) {
-				echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'pv-logo', 'alt' => get_bloginfo( 'name' ) ) );
+				echo wp_get_attachment_image( $logo_id, 'medium', false, array( 'class' => 'pv-logo', 'alt' => get_bloginfo( 'name' ), 'sizes' => pv_logo_sizes( $logo_id ) ) );
 			} else {
 				printf( '<img class="pv-logo" src="%s" alt="%s" width="360" height="198">', esc_url( PV_URI . '/assets/img/logo-hsv.webp' ), esc_attr( get_bloginfo( 'name' ) ) );
 			}

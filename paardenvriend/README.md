@@ -68,9 +68,16 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 - Nieuwe uploads krijgen WebP-verkleiningen.
 - Server (Plesk, nginx): gzip, browsercache van 1 jaar voor statische bestanden, beveiligingsheaders, xmlrpc/readme/wp-config/dotfiles geblokkeerd.
 
+## Snelheid (PageSpeed)
+
+- Bootstrap, `style.css` en de CSS van HSV Wedstrijden staan inline in de head: geen blokkerende CSS-bestanden.
+- `inc/cache.php` zet bij het eerste bezoek aan het beheer een blok *HSV Paardenvriend cache* in de `.htaccess` (1 jaar browsercache voor afbeeldingen, lettertypes, CSS en JS; documenten niet). Weg bij het wisselen van thema.
+- Het headerlogo krijgt een passende `sizes`, zodat er geen 768px-versie geladen wordt.
+
 ## Iconen
 
 - Font Awesome Free 7 (solid + brands) staat lokaal in `assets/vendor/fontawesome` (geen CDN). Gebruik: `<i class="fa-solid fa-download"></i>`. De plugin HSV Wedstrijden gebruikt dezelfde iconen.
+- Alleen de iconen uit `assets/vendor/fontawesome/icons.txt` zitten erin (±8 kB i.p.v. 230 kB). Ander icoon nodig? Naam toevoegen aan `icons.txt`, `python3 subset.py` draaien (vereist `pip install fonttools brotli`) en het thema opnieuw uploaden. De volledige set staat in `src/` (hoeft niet mee in de zip).
 
 ## Gebruikersrol "Websitebeheerder"
 

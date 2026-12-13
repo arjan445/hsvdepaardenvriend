@@ -18,6 +18,7 @@ require_once get_template_directory() . '/inc/tijdlijn.php';
 require_once get_template_directory() . '/inc/documenten.php';
 require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/rollen.php';
+require_once get_template_directory() . '/inc/cache.php';
 require_once get_template_directory() . '/inc/nav-walker.php';
 
 /* ------------------------------------------------------------------
@@ -53,8 +54,13 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_style( 'bootstrap' );
 	wp_add_inline_style( 'bootstrap', (string) file_get_contents( get_template_directory() . '/assets/vendor/bootstrap/bootstrap.min.css' ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	/* Font Awesome Free (solid + brands) in één bestand, lokaal; wordt niet-blokkerend geladen (zie style_loader_tag). */
-	wp_enqueue_style( 'font-awesome', PV_URI . '/assets/vendor/fontawesome/css/fa.min.css', array(), '7.3.1' );
-	wp_enqueue_style( 'paardenvriend', get_stylesheet_uri(), array( 'bootstrap' ), PV_VERSION );
+	/* Font Awesome: alleen de iconen uit assets/vendor/fontawesome/icons.txt (zie subset.py). Versie = inhoud, voor lange cache. */
+	$fa = get_template_directory() . '/assets/vendor/fontawesome/css/fa.min.css';
+	wp_enqueue_style( 'font-awesome', PV_URI . '/assets/vendor/fontawesome/css/fa.min.css', array(), '7.3.1-' . substr( (string) md5_file( $fa ), 0, 8 ) );
+	/* Themastijl inline in de head (klein; scheelt een blokkerende aanvraag). */
+	wp_register_style( 'paardenvriend', false, array( 'bootstrap' ), PV_VERSION );
+	wp_enqueue_style( 'paardenvriend' );
+	wp_add_inline_style( 'paardenvriend', pv_minify_css( (string) file_get_contents( get_stylesheet_directory() . '/style.css' ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	wp_enqueue_script( 'pv-nav', PV_URI . '/assets/nav.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
 	if ( is_front_page() && count( pv_hero_images() ) > 1 ) {
 		wp_enqueue_script( 'pv-hero', PV_URI . '/assets/hero.js', array(), PV_VERSION, array( 'strategy' => 'defer', 'in_footer' => true ) );
@@ -69,6 +75,27 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 } );
+/* CSS van de plugin HSV Wedstrijden ook inline in plaats van als apart (blokkerend) bestand. */
+add_action( 'wp_enqueue_scripts', function () {
+	$styles = wp_styles();
+	if ( ! defined( 'HSV_DIR' ) || ! wp_style_is( 'hsv-wedstrijden', 'enqueued' ) || empty( $styles->registered['hsv-wedstrijden'] ) ) {
+		return;
+	}
+	$file = HSV_DIR . 'assets/hsv.css';
+	if ( is_readable( $file ) ) {
+		$styles->registered['hsv-wedstrijden']->src = false;
+		wp_add_inline_style( 'hsv-wedstrijden', pv_minify_css( (string) file_get_contents( $file ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+}, 100 );
+
+/** Eenvoudige CSS-verkleining voor inline stijlen: commentaar en overbodige witruimte weg. */
+function pv_minify_css( $css ) {
+	$css = preg_replace( '#/\*.*?\*/#s', '', $css );
+	$css = preg_replace( '/\s+/', ' ', $css );
+	$css = preg_replace( '/\s*([{};,>])\s*/', '$1', $css );
+	return trim( str_replace( ';}', '}', $css ) );
+}
+
 /* Alleen de CSS van blokken die op de pagina staan (in plaats van de hele blokbibliotheek). */
 add_filter( 'should_load_separate_core_block_assets', '__return_true' );
 add_filter( 'wpcf7_load_css', '__return_false' );
@@ -84,7 +111,7 @@ add_filter( 'style_loader_tag', function ( $tag, $handle ) {
 
 /* Lettertypes: @font-face direct in de head (geen extra blokkerend CSS-bestand) en de belangrijkste vooraf laden. */
 add_action( 'wp_head', function () {
-	foreach ( array( 'lora-latin-700-normal', 'pt-sans-latin-400-normal', 'pt-sans-latin-700-normal' ) as $f ) {
+	foreach ( array( 'lora-latin-400-normal', 'lora-latin-700-normal', 'pt-sans-latin-400-normal', 'pt-sans-latin-700-normal' ) as $f ) {
 		printf( '<link rel="preload" href="%s/assets/fonts/%s.woff2" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( PV_URI ), esc_attr( $f ) );
 	}
 	$css = (string) file_get_contents( get_template_directory() . '/assets/fonts.css' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
@@ -111,6 +138,16 @@ add_filter( 'image_editor_output_format', function ( $formats ) {
 	return $formats;
 } );
 
+
+/**
+ * "sizes" voor het logo in de header: het logo is 72px hoog (52px op mobiel), dus de browser
+ * hoeft geen afbeelding van 768px te laden. Breedte volgt uit de verhouding van het logo.
+ */
+function pv_logo_sizes( $logo_id ) {
+	$meta  = wp_get_attachment_metadata( $logo_id );
+	$ratio = ( ! empty( $meta['width'] ) && ! empty( $meta['height'] ) ) ? $meta['width'] / $meta['height'] : 1;
+	return sprintf( '(max-width: 991.98px) %dpx, %dpx', (int) ceil( 52 * $ratio ), (int) ceil( 72 * $ratio ) );
+}
 
 /* ------------------------------------------------------------------
  * Koppeling met de plugin HSV Wedstrijden

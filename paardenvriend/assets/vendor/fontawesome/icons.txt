@@ -1,0 +1,7 @@
+# Font Awesome-iconen die in het thema zitten. Na wijzigen: python3 subset.py
+# solid
+solid: download arrow-up-right-from-square chevron-right chevron-left chevron-down chevron-up location-dot phone envelope clock calendar-days calendar warehouse user-group users user
+solid: file file-pdf file-word file-excel link horse horse-head trophy medal star circle-info circle-exclamation triangle-exclamation check circle-check xmark plus minus bars
+solid: magnifying-glass house image camera euro-sign map-location-dot route car square-parking utensils mug-hot ticket flag list print share-nodes arrow-right arrow-left angle-right angle-left heart thumbs-up clipboard-list globe at mobile-screen info
+# brands
+brands: facebook-f facebook instagram whatsapp youtube x-twitter tiktok linkedin

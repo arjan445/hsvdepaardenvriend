@@ -49,7 +49,8 @@
 	window.addEventListener('scroll', function () {
 		if (!ticking) { window.requestAnimationFrame(onScroll); ticking = true; }
 	}, { passive: true });
-	onScroll();
+	/* Eerste controle in het volgende frame: scrollY lezen tijdens het laden dwingt anders een extra layout af. */
+	window.requestAnimationFrame(onScroll);
 
 	window.matchMedia('(min-width: 992px)').addEventListener('change', function (m) {
 		if (m.matches) { setOpen(false); }
