@@ -139,6 +139,7 @@ function pv_contact() {
 		'phone'    => (string) get_theme_mod( 'pv_phone', '077 - 474 46 78' ),
 		'email'    => (string) get_theme_mod( 'pv_email', 'info@hsvdepaardenvriend.nl' ),
 		'facebook' => (string) get_theme_mod( 'pv_facebook', '' ),
+		'instagram' => (string) get_theme_mod( 'pv_instagram', '' ),
 		'kvk'      => (string) get_theme_mod( 'pv_kvk', '' ),
 	);
 }
@@ -194,6 +195,9 @@ add_shortcode( 'contactgegevens', function () {
 	}
 	if ( $c['facebook'] ) {
 		$out .= '<li><a href="' . esc_url( $c['facebook'] ) . '" target="_blank" rel="noopener">Volg ons op Facebook</a></li>';
+	}
+	if ( $c['instagram'] ) {
+		$out .= '<li><a href="' . esc_url( $c['instagram'] ) . '" target="_blank" rel="noopener">Volg ons op Instagram</a></li>';
 	}
 	return $out . '</ul>';
 } );

@@ -11,7 +11,7 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 5. Weergave → Menu's: hoofdmenu met o.a. Agenda en Uitslagen (staan onder "Berichttype-archieven").
 6. Customizer:
    - **Homepage**: kopfoto, teksten, blok "Inschrijven", seizoenskalender, mededelingsbalk, welke sponsorcategorieën op de homepage.
-   - **Verenigingsgegevens**: adres, telefoon, e-mail, Facebook, KVK. (Standaard al ingevuld met Bergerhofweg 2, Reuver.)
+   - **Verenigingsgegevens**: adres, telefoon, e-mail, Facebook, Instagram, KVK. (Standaard al ingevuld met Bergerhofweg 2, Reuver.)
    - **Site-identiteit**: logo (anders wordt het meegeleverde logo gebruikt).
 
 ## Sponsoren
@@ -74,5 +74,5 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 
 ## Overig
 
-- `[contactgegevens]` – adres, telefoon, mail, Facebook uit de Customizer.
+- `[contactgegevens]` – adres, telefoon, mail, Facebook en Instagram uit de Customizer.
 - Blokstijl "Grijs kader met groene lijn" voor groepen, alinea's en citaten.

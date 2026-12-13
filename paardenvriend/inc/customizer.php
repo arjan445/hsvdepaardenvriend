@@ -104,6 +104,7 @@ add_action( 'customize_register', function ( $wp_customize ) {
 		'pv_phone'    => array( 'Telefoon', 'text', 'sanitize_text_field', '077 - 474 46 78' ),
 		'pv_email'    => array( 'E-mail', 'email', 'sanitize_email', 'info@hsvdepaardenvriend.nl' ),
 		'pv_facebook' => array( 'Facebook-pagina (URL)', 'url', 'esc_url_raw', '' ),
+		'pv_instagram' => array( 'Instagram-pagina (URL)', 'url', 'esc_url_raw', '' ),
 		'pv_kvk'      => array( 'KVK-nummer', 'text', 'sanitize_text_field', '' ),
 	);
 	foreach ( $contact as $id => $f ) {

@@ -68,6 +68,12 @@ $c = pv_contact();
 							<a href="<?php echo esc_url( $c['facebook'] ); ?>" target="_blank" rel="noopener">Volg ons op Facebook</a>
 						</li>
 					<?php endif; ?>
+					<?php if ( $c['instagram'] ) : ?>
+						<li>
+							<i class="fa-brands fa-instagram" aria-hidden="true"></i>
+							<a href="<?php echo esc_url( $c['instagram'] ); ?>" target="_blank" rel="noopener">Volg ons op Instagram</a>
+						</li>
+					<?php endif; ?>
 				</ul>
 			</div>
 
