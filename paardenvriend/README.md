@@ -72,6 +72,15 @@ Bootstrap 5-thema in de stijl van de mockup (Lora + PT Sans, lokaal gehost). Bev
 
 - Font Awesome Free 7 (solid + brands) staat lokaal in `assets/vendor/fontawesome` (geen CDN). Gebruik: `<i class="fa-solid fa-download"></i>`. De plugin HSV Wedstrijden gebruikt dezelfde iconen.
 
+## Gebruikersrol "Websitebeheerder"
+
+Voor het bestuur/de webredactie (Gebruikers → Nieuwe gebruiker → Rol: *Websitebeheerder*). Wordt automatisch aangemaakt door het thema (`inc/rollen.php`).
+
+- Mag: alle pagina's, berichten en media; wedstrijden, startlijsten, uitslagen; sponsoren, tijdlijn, documenten; categorieën; reacties; Contact Form 7-formulieren.
+- Mag ook: de volledige Customizer (incl. site-identiteit en homepage-instellingen), menu's en widgets.
+- Mag niet: plugins, thema's wisselen/installeren, gebruikers beheren, overige WordPress-instellingen.
+- Rechten aangepast? `PV_ROL_VERSIE` ophogen, dan wordt de rol bijgewerkt.
+
 ## Overig
 
 - `[contactgegevens]` – adres, telefoon, mail, Facebook en Instagram uit de Customizer.

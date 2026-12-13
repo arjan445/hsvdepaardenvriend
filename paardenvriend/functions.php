@@ -17,6 +17,7 @@ require_once get_template_directory() . '/inc/sponsoren.php';
 require_once get_template_directory() . '/inc/tijdlijn.php';
 require_once get_template_directory() . '/inc/documenten.php';
 require_once get_template_directory() . '/inc/customizer.php';
+require_once get_template_directory() . '/inc/rollen.php';
 require_once get_template_directory() . '/inc/nav-walker.php';
 
 /* ------------------------------------------------------------------
